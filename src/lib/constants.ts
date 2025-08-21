@@ -1,11 +1,7 @@
-export const navItems = [
-  {
-    name: "E-libris",
-    href: "/",
-    className: "font-serif text-2xl font-bold text-nowrap",
-  },
-  { name: "Home", href: "/" },
-  { name: "Browse", href: "/browse" },
-  { name: "Advanced Search", href: "/search" },
-  { name: "Catalog", href: "/catalog" },
+import { NavItemProps } from "@/types";
+export const navItems: NavItemProps[] = [
+  { label: "Home", href: "/" },
+  { label: "Browse", href: "/browse" },
+  { label: "Advanced Search", href: "/search" },
+  { label: "Catalog", href: "/catalog" },
 ];
