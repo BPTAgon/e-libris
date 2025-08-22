@@ -8,13 +8,12 @@
     "start": "next start",
     "lint": "next lint",
     "clean": "rm -rf node_modules && npm install"
-    
   },
   "dependencies": {
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
+    "@heroicons/react": "^2.2.0",
     "next": "15.4.2",
-    "lucide-react": "^0.510.0"
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
