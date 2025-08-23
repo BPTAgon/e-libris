@@ -13,8 +13,11 @@ import {
 
 import { navItems } from "../lib/constants";
 import { navContent } from "../lib/content";
+import { useContent } from "@/lib/providers/contextProvider";
 
 const NavBar = () => {
+  const { content } = useContent();
+  console.log("NavBar content:", content);
   const [isOpen, setIsOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
   const pathname = usePathname();
@@ -59,7 +62,7 @@ const NavBar = () => {
           href="/"
           className="font-serif text-2xl font-bold whitespace-nowrap"
         >
-          {navContent.brand}
+          {content?.brand}
         </Link>
 
         {/* Desktop Navigation */}
@@ -122,7 +125,7 @@ const NavBar = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="absolute top-14 left-0 w-full border-t border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-md md:hidden">
+        <div className="absolute top-14 left-0 w-full h-screen border-t border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-md md:hidden">
           <div className="flex flex-col px-4 py-3 space-y-2">
             {navItems.map((item) => {
               const isActive = pathname === item.href;
