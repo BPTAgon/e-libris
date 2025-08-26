@@ -15,3 +15,14 @@ export interface NavItemProps {
   href: string;
   classlabel?: string;
 }
+
+export interface excuteQueryProps {
+  method: "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
+  url: string;
+  requestData?: object;
+}
+
+export interface fetchContentProps {
+  domainUrl: string;
+  requestData?: object;
+}
