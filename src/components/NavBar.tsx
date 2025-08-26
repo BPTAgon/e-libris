@@ -62,7 +62,7 @@ const NavBar = () => {
           href="/"
           className="font-serif text-2xl font-bold whitespace-nowrap"
         >
-          {content?.brand}
+          {content.navContent.brand}
         </Link>
 
         {/* Desktop Navigation */}
