@@ -5,3 +5,4 @@ export const navItems: NavItemProps[] = [
   { label: "Advanced Search", href: "/search" },
   { label: "Catalog", href: "/catalog" },
 ];
+export const domainUrl = "http://localhost:9000";
