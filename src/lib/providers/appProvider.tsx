@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { fetchContent } from "@/services/servicesHandlers";
 import eLibrisContext from "./contextProvider";
 import HtmlWrapper from "@/utils/htmlWrapper";
+import { domainUrl } from "@/lib/constants";
+import { endPoints } from "@/services/servicesURLs";
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [content, setContent] = useState<any>(null);
@@ -13,7 +15,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const getContent = async () => {
       try {
         const response = await fetchContent({
-          domainUrl: "http://localhost:9000",
+          domainUrl: domainUrl,
+          endPoints: endPoints.content,
         });
         console.log("Response from fetchContent:", response);
         setContent(response.content);

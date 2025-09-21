@@ -1,26 +1,17 @@
-import { FC } from "react";
+import CheckBox from "@/components/CheckBox";
 
-const FacetFilter: FC = () => {
+const FacetFilter = () => {
   return (
-    <aside className="w-112 h-224 max-h-screen rounded-2xl bg-gray-900 text-white p-4 border-r border-gray-700">
+    <aside className="w-112 h-224 max-h-screen rounded-2xl dark:bg-gray-900 bg-gray-300 dark:text-white text-gray-900 p-4 border-r border-gray-700">
       <h2 className="font-semibold mb-4">Filters</h2>
 
       {/* Content Type */}
       <div className="mb-6">
         <h3 className="text-sm font-medium mb-2">Content Type</h3>
         <div className="space-y-1 text-sm">
-          <label className="flex items-center space-x-2">
-            <input type="checkbox" defaultChecked className="form-checkbox" />
-            <span>Book</span>
-          </label>
-          <label className="flex items-center space-x-2">
-            <input type="checkbox" defaultChecked className="form-checkbox" />
-            <span>eBook</span>
-          </label>
-          <label className="flex items-center space-x-2">
-            <input type="checkbox" defaultChecked className="form-checkbox" />
-            <span>Audiobook</span>
-          </label>
+          <CheckBox label="Book" />
+          <CheckBox label="eBook" />
+          <CheckBox label="Audiobook" />
         </div>
       </div>
 

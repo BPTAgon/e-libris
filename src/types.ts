@@ -25,4 +25,11 @@ export interface excuteQueryProps {
 export interface fetchContentProps {
   domainUrl: string;
   requestData?: object;
+  endPoints: string;
+}
+export interface BookCardProps {
+  id: number;
+  title: string;
+  author: string;
+  image: { src: string; alt: string };
 }

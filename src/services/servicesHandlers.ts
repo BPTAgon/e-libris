@@ -1,11 +1,14 @@
-import { endPoints } from "./servicesURLs";
 import { excuteQueryJson } from "./servicesUtil";
 import { excuteQueryProps, fetchContentProps } from "@/types";
 
-export const fetchContent = ({ domainUrl, requestData }: fetchContentProps) => {
+export const fetchContent = ({
+  domainUrl,
+  requestData,
+  endPoints,
+}: fetchContentProps) => {
   const servicesConfig: excuteQueryProps = {
     method: "GET",
-    url: domainUrl + endPoints.content,
+    url: domainUrl + endPoints,
   };
   if (requestData) {
     servicesConfig.requestData = requestData;
