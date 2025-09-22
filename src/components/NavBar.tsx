@@ -11,13 +11,10 @@ import {
   XMarkIcon,
 } from "@heroicons/react/24/solid";
 
-import { navItems } from "../lib/constants";
-import { navContent } from "../lib/content";
-import { useContent } from "@/lib/providers/contextProvider";
+import { NavBarProps } from "@/types";
 
-const NavBar = () => {
-  const { content } = useContent();
-  console.log("NavBar content:", content);
+const NavBar = ({ items, brand }: NavBarProps) => {
+  console.log(items);
   const [isOpen, setIsOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
   const pathname = usePathname();
@@ -62,12 +59,12 @@ const NavBar = () => {
           href="/"
           className="font-serif text-2xl font-bold whitespace-nowrap"
         >
-          {content.navContent.brand}
+          {brand}
         </Link>
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-6">
-          {navItems.map((item) => {
+          {items.map((item) => {
             const isActive = pathname === item.href;
             return (
               <Link
@@ -127,7 +124,7 @@ const NavBar = () => {
       {isOpen && (
         <div className="absolute top-14 left-0 w-full h-screen border-t border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-md md:hidden">
           <div className="flex flex-col px-4 py-3 space-y-2">
-            {navItems.map((item) => {
+            {items.map((item) => {
               const isActive = pathname === item.href;
               return (
                 <Link

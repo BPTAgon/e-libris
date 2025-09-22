@@ -1,21 +1,25 @@
 import BookGrid from "@/components/BookGrid";
 import FacetFilter from "@/components/FacetFilter";
 import SearchBar from "@/components/SearchBar";
-import NavBar from "@/components/NavBar";
 
-const Browse = () => {
+import { fetchContent } from "@/services/servicesHandlers";
+import { domainUrl } from "@/lib/constants";
+import { endPoints } from "@/services/servicesURLs";
+
+export default async function Browse() {
+  const response = await fetchContent({
+    domainUrl: domainUrl,
+    endPoints: endPoints.bookList,
+  });
+  const books = response.books;
+
   return (
-    <div className="min-h-screen flex flex-col dark:bg-gray-900">
-      <NavBar />
-      <div className="dark:bg-gray-800  p-8 flex flex-1 overflow-hidden">
-        <FacetFilter />
-        <section className="w-full">
-          <SearchBar />
-          <BookGrid />
-        </section>
-      </div>
+    <div className="stiky top-14 h-[calc(100vh-3.5rem)] dark:bg-gray-800 bg-white p-8 flex flex-1 overflow-hidden">
+      <FacetFilter />
+      <section className="w-full h-full">
+        <SearchBar />
+        <BookGrid books={books} />
+      </section>
     </div>
   );
-};
-
-export default Browse;
+}

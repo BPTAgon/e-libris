@@ -16,6 +16,11 @@ export interface NavItemProps {
   classlabel?: string;
 }
 
+export interface NavBarProps {
+  items: NavItemProps[];
+  brand: string;
+}
+
 export interface excuteQueryProps {
   method: "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
   url: string;
