@@ -38,3 +38,23 @@ export interface BookCardProps {
   author: string;
   image: { src: string; alt: string };
 }
+
+export type Book = {
+  id: number;
+  title: string;
+  author: string;
+  image: {
+    src: string;
+    alt: string;
+  };
+  publicationDate: string; // could also use Date if you want parsing
+  sourceFile: {
+    format: string;
+    location: string;
+  };
+  description: string;
+};
+
+export type BookProps = {
+  book: Book;
+};

@@ -1,17 +1,11 @@
+"use client";
 import BookGrid from "@/components/BookGrid";
 import FacetFilter from "@/components/FacetFilter";
 import SearchBar from "@/components/SearchBar";
+import { useBooks } from "@/lib/providers/DataContext";
 
-import { fetchContent } from "@/services/servicesHandlers";
-import { domainUrl } from "@/lib/constants";
-import { endPoints } from "@/services/servicesURLs";
-
-export default async function Browse() {
-  const response = await fetchContent({
-    domainUrl: domainUrl,
-    endPoints: endPoints.bookList,
-  });
-  const books = response.books;
+export default function Browse() {
+  const books = useBooks();
 
   return (
     <div className="stiky top-14 h-[calc(100vh-3.5rem)] dark:bg-gray-800 bg-white p-8 flex flex-1 overflow-hidden">

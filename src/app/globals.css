@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+@plugin "@tailwindcss/typography";
 
+@custom-variant dark (&:where(.dark, .dark *));
 
 input[type="date"]::-webkit-calendar-picker-indicator {
     filter: invert(0);

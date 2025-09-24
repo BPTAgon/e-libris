@@ -1,3 +1,4 @@
+import { ThemeProvider } from "@/context/ThemeContext";
 import NavBar from "@/components/NavBar";
 import "./globals.css";
 import { ReactNode } from "react";
@@ -26,13 +27,18 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
-      <body className="bg-white text-black dark:bg-gray-900 dark:text-white transition-colors duration-300">
-        <NavBar
-          items={response.navContent.items}
-          brand={response.navContent.brand}
-        />
-        {children}
-      </body>
+      <ThemeProvider>
+        <body
+          className="bg-white text-black dark:bg-gray-900 dark:text-white transition-colors duration-300"
+          suppressHydrationWarning
+        >
+          <NavBar
+            items={response.navContent.items}
+            brand={response.navContent.brand}
+          />
+          {children}
+        </body>
+      </ThemeProvider>
     </html>
   );
 }

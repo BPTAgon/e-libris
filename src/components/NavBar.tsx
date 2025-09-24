@@ -9,46 +9,21 @@ import {
   UserCircleIcon,
   Bars3Icon,
   XMarkIcon,
+  FunnelIcon,
 } from "@heroicons/react/24/solid";
 
 import { NavBarProps } from "@/types";
+import { useTheme } from "@/context/ThemeContext"; // <- now global
 
 const NavBar = ({ items, brand }: NavBarProps) => {
-  console.log(items);
   const [isOpen, setIsOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false);
   const pathname = usePathname();
+  const { isDark, toggleTheme } = useTheme();
 
   // Close mobile menu on route change
   useEffect(() => {
     setIsOpen(false);
   }, [pathname]);
-
-  // Toggle dark mode
-  const toggleDarkMode = () => {
-    const html = document.documentElement;
-    if (html.classList.contains("dark")) {
-      html.classList.remove("dark");
-      setIsDark(false);
-      localStorage.setItem("theme", "light");
-    } else {
-      html.classList.add("dark");
-      setIsDark(true);
-      localStorage.setItem("theme", "dark");
-    }
-  };
-
-  // Initialize theme on load
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme === "dark") {
-      document.documentElement.classList.add("dark");
-      setIsDark(true);
-    } else {
-      document.documentElement.classList.remove("dark");
-      setIsDark(false);
-    }
-  }, []);
 
   return (
     <nav className="sticky top-0 z-50 flex items-center justify-between w-full h-14 px-4 border-b border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-700 dark:text-white">
@@ -85,9 +60,14 @@ const NavBar = ({ items, brand }: NavBarProps) => {
 
       {/* Right Section */}
       <div className="flex items-center gap-4">
+        {pathname === "/browse" && (
+          <button className="block md:hidden">
+            <FunnelIcon className="w-7 h-7" />
+          </button>
+        )}
         {/* Dark Mode Toggle */}
         <button
-          onClick={toggleDarkMode}
+          onClick={toggleTheme}
           aria-label="Toggle Dark Mode"
           className="p-1 rounded-md hover:bg-gray-200 dark:hover:bg-gray-800 transition"
         >
