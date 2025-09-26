@@ -16,6 +16,11 @@ export interface NavItemProps {
   classlabel?: string;
 }
 
+export interface NavBarProps {
+  items: NavItemProps[];
+  brand: string;
+}
+
 export interface excuteQueryProps {
   method: "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
   url: string;
@@ -33,3 +38,23 @@ export interface BookCardProps {
   author: string;
   image: { src: string; alt: string };
 }
+
+export type Book = {
+  id: number;
+  title: string;
+  author: string;
+  image: {
+    src: string;
+    alt: string;
+  };
+  publicationDate: string; // could also use Date if you want parsing
+  sourceFile: {
+    format: string;
+    location: string;
+  };
+  description: string;
+};
+
+export type BookProps = {
+  book: Book;
+};
