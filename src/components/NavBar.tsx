@@ -16,10 +16,12 @@ import {
 import { NavBarProps } from "@/types";
 import { useTheme } from "@/context/ThemeContext";
 import FacetFilterContent from "@/components/FacetFilter";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 const NavBar = ({ items, brand }: NavBarProps) => {
   const [activeMenu, setActiveMenu] = useState<"nav" | "facet" | null>(null);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [selectedLang, setSelectedLang] = useState("en");
   const pathname = usePathname();
   const { isDark, toggleTheme } = useTheme();
 
@@ -64,6 +66,12 @@ const NavBar = ({ items, brand }: NavBarProps) => {
 
       {/* Right Section */}
       <div className="hidden md:flex items-center gap-4">
+        {/* Language Switcher */}
+        <LanguageSwitcher
+          selectedLang={selectedLang}
+          setSelectedLang={setSelectedLang}
+        />
+
         {/* Dark Mode Toggle */}
         <button
           onClick={toggleTheme}
@@ -172,6 +180,20 @@ const NavBar = ({ items, brand }: NavBarProps) => {
                       <UserCircleIcon className="w-6 h-6" />
                       <span>Profile</span>
                     </button>
+
+                    {/* Language Switcher */}
+                    <div className="flex flex-col gap-1">
+                      <label
+                        htmlFor="language"
+                        className="text-sm text-gray-600 dark:text-gray-400"
+                      >
+                        Language
+                      </label>
+                      <LanguageSwitcher
+                        selectedLang={selectedLang}
+                        setSelectedLang={setSelectedLang}
+                      />
+                    </div>
                   </div>
                 )}
               </div>
