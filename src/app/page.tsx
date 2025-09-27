@@ -1,25 +1,23 @@
-import Link from "next/link";
-
-const HomePage = () => {
+import CtaButton from "@/components/CtaButton";
+import SearchBar from "@/components/SearchBar";
+export default function page() {
   return (
-    <main className="flex flex-col items-center justify-center min-h-screen bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white px-6">
-      <section className="text-center space-y-6">
-        <h1 className="text-4xl md:text-5xl font-bold">
-          Welcome to{" "}
-          <span className="text-indigo-600 dark:text-indigo-400">E-libris</span>
+    <main className="dark:bg-gray-800 bg-[#F7F9FD] min-h-screen w-full lg:bg-[url('/reading-illustration-light-lg.png')] dark:lg:bg-[url('/reading-illustration-dark-lg.png')] bg-contain bg-no-repeat bg-center text-white flex items-center justify-start px-6">
+      <div className="space-y-6 max-w-[50vw]">
+        <h1 className="text-gray-800 dark:text-white text-5xl md:text-5xl font-bold leading-tight">
+          Read Smarter. <br /> Discover More.
         </h1>
-        <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-xl mx-auto">
-          A modern virtual library.
+        <p className="dark:text-gray-300 text-gray-600 text-xl">
+          Welcome to <span className="font-semibold">E-Librise</span> — your
+          digital gateway to thousands of eBooks, journals, and audiobooks.
+          Anytime. Anywhere.
         </p>
-        <Link
-          href="/login"
-          className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-6 py-3 rounded-lg transition duration-300"
-        >
-          Login
-        </Link>
-      </section>
+
+        <div className="flex items-center gap-2">
+          <SearchBar />
+          <CtaButton label="Browse Library" />
+        </div>
+      </div>
     </main>
   );
-};
-
-export default HomePage;
+}
