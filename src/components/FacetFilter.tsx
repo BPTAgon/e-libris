@@ -1,8 +1,8 @@
 import CheckBox from "@/components/CheckBox";
 
-const FacetFilter = () => {
+const FacetFilterContent = () => {
   return (
-    <aside className="hidden md:block w-112 h-full rounded-2xl dark:border-none dark:bg-gray-900 bg-white dark:text-white text-gray-900 p-4 border border-gray-700">
+    <div>
       <h2 className="font-semibold mb-4">Filters</h2>
 
       {/* Content Type */}
@@ -46,8 +46,8 @@ const FacetFilter = () => {
           <option>Search language</option>
         </select>
       </div>
-    </aside>
+    </div>
   );
 };
 
-export default FacetFilter;
+export default FacetFilterContent;

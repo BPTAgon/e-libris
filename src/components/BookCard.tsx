@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { BookCardProps } from "@/types";
 import Link from "next/link";
-import { domainUrl } from "@/lib/constants";
 
 const BookCard = ({ title, author, image, id }: BookCardProps) => {
   return (
@@ -19,7 +18,7 @@ const BookCard = ({ title, author, image, id }: BookCardProps) => {
         </h2>
         <p className="text-sm dark:text-gray-400 text-gray-900 ">{author}</p>
         <Link
-          className="mt-4 text-center p-3 rounded-lg bg-gray-200 dark:bg-gray-700 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-600 transition"
+          className="mt-4 text-center p-3 rounded-lg bg-gray-200 dark:bg-gray-700 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-600"
           href={`/book?title=${title}&id=${id}`}
         >
           preview

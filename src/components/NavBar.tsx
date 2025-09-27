@@ -10,19 +10,23 @@ import {
   Bars3Icon,
   XMarkIcon,
   FunnelIcon,
+  ChevronDownIcon,
 } from "@heroicons/react/24/solid";
 
 import { NavBarProps } from "@/types";
-import { useTheme } from "@/context/ThemeContext"; // <- now global
+import { useTheme } from "@/context/ThemeContext";
+import FacetFilterContent from "@/components/FacetFilter";
 
 const NavBar = ({ items, brand }: NavBarProps) => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [activeMenu, setActiveMenu] = useState<"nav" | "facet" | null>(null);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const pathname = usePathname();
   const { isDark, toggleTheme } = useTheme();
 
-  // Close mobile menu on route change
+  // Close all menus on route change
   useEffect(() => {
-    setIsOpen(false);
+    setActiveMenu(null);
+    setIsSettingsOpen(false);
   }, [pathname]);
 
   return (
@@ -47,7 +51,7 @@ const NavBar = ({ items, brand }: NavBarProps) => {
                 href={item.href}
                 className={`relative transition-colors duration-200 ${
                   isActive
-                    ? "text-blue-600 font-semibold after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full after:bg-blue-600"
+                    ? "dark:text-white text-gray-800 font-semibold after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full dark:after:bg-white after:bg-gray-800"
                     : "text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
                 }`}
               >
@@ -59,12 +63,7 @@ const NavBar = ({ items, brand }: NavBarProps) => {
       </div>
 
       {/* Right Section */}
-      <div className="flex items-center gap-4">
-        {pathname === "/browse" && (
-          <button className="block md:hidden">
-            <FunnelIcon className="w-7 h-7" />
-          </button>
-        )}
+      <div className="hidden md:flex items-center gap-4">
         {/* Dark Mode Toggle */}
         <button
           onClick={toggleTheme}
@@ -85,14 +84,27 @@ const NavBar = ({ items, brand }: NavBarProps) => {
         >
           <UserCircleIcon className="w-7 h-7" />
         </button>
+      </div>
+
+      {/* Right Section (mobile) */}
+      <div className="flex md:hidden items-center gap-4">
+        {pathname === "/browse" && (
+          <button
+            onClick={() =>
+              setActiveMenu(activeMenu === "facet" ? null : "facet")
+            }
+          >
+            <FunnelIcon className="w-7 h-7" />
+          </button>
+        )}
 
         {/* Mobile Menu Toggle */}
         <button
-          onClick={() => setIsOpen(!isOpen)}
+          onClick={() => setActiveMenu(activeMenu === "nav" ? null : "nav")}
           aria-label="Toggle Mobile Menu"
-          className="md:hidden p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-800 transition"
+          className="p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-800 transition"
         >
-          {isOpen ? (
+          {activeMenu === "nav" ? (
             <XMarkIcon className="h-6 w-6" />
           ) : (
             <Bars3Icon className="h-6 w-6" />
@@ -100,27 +112,73 @@ const NavBar = ({ items, brand }: NavBarProps) => {
         </button>
       </div>
 
-      {/* Mobile Menu */}
-      {isOpen && (
-        <div className="absolute top-14 left-0 w-full h-screen border-t border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-md md:hidden">
-          <div className="flex flex-col px-4 py-3 space-y-2">
-            {items.map((item) => {
-              const isActive = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`rounded-md px-3 py-2 transition ${
-                    isActive
-                      ? "bg-blue-50 text-blue-600 font-semibold dark:bg-blue-900 dark:text-blue-300"
-                      : "text-gray-700 hover:bg-gray-100 hover:text-blue-600 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white"
-                  }`}
+      {/* Shared Mobile Menu Container */}
+      {activeMenu && (
+        <div className="absolute top-14 left-0 w-full h-screen border-t border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-md md:hidden p-4 overflow-y-auto">
+          {activeMenu === "nav" && (
+            <div className="flex flex-col space-y-2">
+              {items.map((item) => {
+                const isActive = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`rounded-md px-3 py-2 transition ${
+                      isActive
+                        ? "bg-blue-50 text-blue-600 font-semibold dark:bg-blue-900 dark:text-blue-300"
+                        : "text-gray-700 hover:bg-gray-100 hover:text-blue-600 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+
+              {/* Settings Accordion */}
+              <div>
+                <button
+                  onClick={() => setIsSettingsOpen(!isSettingsOpen)}
+                  className="flex justify-between items-center w-full px-3 py-2 rounded-md text-left text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
                 >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </div>
+                  <span>Settings</span>
+                  <ChevronDownIcon
+                    className={`h-5 w-5 transition-transform ${
+                      isSettingsOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {isSettingsOpen && (
+                  <div className="pl-6 flex flex-col gap-2 mt-2">
+                    {/* Dark Mode Toggle */}
+                    <button
+                      onClick={toggleTheme}
+                      aria-label="Toggle Dark Mode"
+                      className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-800 transition"
+                    >
+                      {isDark ? (
+                        <SunIcon className="w-6 h-6 text-yellow-400" />
+                      ) : (
+                        <MoonIcon className="w-6 h-6 text-gray-700 dark:text-gray-300" />
+                      )}
+                      <span>Toggle Theme</span>
+                    </button>
+
+                    {/* Profile */}
+                    <button
+                      aria-label="User Profile"
+                      className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-800 transition"
+                    >
+                      <UserCircleIcon className="w-6 h-6" />
+                      <span>Profile</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {activeMenu === "facet" && <FacetFilterContent />}
         </div>
       )}
     </nav>

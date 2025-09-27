@@ -1,6 +1,6 @@
 "use client";
 import BookGrid from "@/components/BookGrid";
-import FacetFilter from "@/components/FacetFilter";
+import FacetFilterContent from "@/components/FacetFilter";
 import SearchBar from "@/components/SearchBar";
 import { useBooks } from "@/lib/providers/DataContext";
 
@@ -9,7 +9,9 @@ export default function Browse() {
 
   return (
     <div className="stiky top-14 h-[calc(100vh-3.5rem)] dark:bg-gray-800 bg-white p-8 flex flex-1 overflow-hidden">
-      <FacetFilter />
+      <aside className="hidden md:block w-112 h-full rounded-2xl dark:border-none dark:bg-gray-900 bg-white dark:text-white text-gray-900 p-4 border border-gray-700">
+        <FacetFilterContent />
+      </aside>
       <section className="w-full h-full">
         <SearchBar />
         <BookGrid books={books} />
