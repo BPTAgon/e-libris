@@ -16,9 +16,16 @@ import {
 import { NavBarProps } from "@/types";
 import { useTheme } from "@/context/ThemeContext";
 import FacetFilterContent from "@/components/FacetFilter";
-import LanguageSwitcher from "@/components/LanguageSwitcher";
+import Dropdown from "@/components/Dropdown";
+import { GlobeAltIcon } from "@heroicons/react/24/solid";
 
-const NavBar = ({ items, brand }: NavBarProps) => {
+const NavBar = ({
+  items,
+  brand,
+  langList,
+  facetContent,
+  settings,
+}: NavBarProps) => {
   const [activeMenu, setActiveMenu] = useState<"nav" | "facet" | null>(null);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [selectedLang, setSelectedLang] = useState("en");
@@ -67,9 +74,14 @@ const NavBar = ({ items, brand }: NavBarProps) => {
       {/* Right Section */}
       <div className="hidden md:flex items-center gap-4">
         {/* Language Switcher */}
-        <LanguageSwitcher
-          selectedLang={selectedLang}
-          setSelectedLang={setSelectedLang}
+        <Dropdown
+          selected={selectedLang}
+          setSelected={setSelectedLang}
+          options={langList.map((l) => ({
+            label: l.label,
+            value: l.code,
+          }))}
+          icon={<GlobeAltIcon className="w-5 h-5" />}
         />
 
         {/* Dark Mode Toggle */}
@@ -148,7 +160,7 @@ const NavBar = ({ items, brand }: NavBarProps) => {
                   onClick={() => setIsSettingsOpen(!isSettingsOpen)}
                   className="flex justify-between items-center w-full px-3 py-2 rounded-md text-left text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
                 >
-                  <span>Settings</span>
+                  <span>{settings.label}</span>
                   <ChevronDownIcon
                     className={`h-5 w-5 transition-transform ${
                       isSettingsOpen ? "rotate-180" : ""
@@ -169,7 +181,7 @@ const NavBar = ({ items, brand }: NavBarProps) => {
                       ) : (
                         <MoonIcon className="w-6 h-6 text-gray-700 dark:text-gray-300" />
                       )}
-                      <span>Toggle Theme</span>
+                      <span>{settings.theme}</span>
                     </button>
 
                     {/* Profile */}
@@ -178,7 +190,7 @@ const NavBar = ({ items, brand }: NavBarProps) => {
                       className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-800 transition"
                     >
                       <UserCircleIcon className="w-6 h-6" />
-                      <span>Profile</span>
+                      <span>{settings.profile}</span>
                     </button>
 
                     {/* Language Switcher */}
@@ -187,11 +199,16 @@ const NavBar = ({ items, brand }: NavBarProps) => {
                         htmlFor="language"
                         className="text-sm text-gray-600 dark:text-gray-400"
                       >
-                        Language
+                        {settings.language}
                       </label>
-                      <LanguageSwitcher
-                        selectedLang={selectedLang}
-                        setSelectedLang={setSelectedLang}
+                      <Dropdown
+                        selected={selectedLang}
+                        setSelected={setSelectedLang}
+                        options={langList.map((l) => ({
+                          label: l.label,
+                          value: l.code,
+                        }))}
+                        icon={<GlobeAltIcon className="w-5 h-5" />}
                       />
                     </div>
                   </div>
@@ -200,7 +217,13 @@ const NavBar = ({ items, brand }: NavBarProps) => {
             </div>
           )}
 
-          {activeMenu === "facet" && <FacetFilterContent />}
+          {activeMenu === "facet" && (
+            <FacetFilterContent
+              langList={facetContent.langList}
+              filters={facetContent.filters}
+              content={facetContent.content}
+            />
+          )}
         </div>
       )}
     </nav>
