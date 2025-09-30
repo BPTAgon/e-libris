@@ -86,8 +86,9 @@ export interface DropdownProps {
   setSelected: React.Dispatch<React.SetStateAction<string>>;
   options: DropdownOption[];
   placeholder?: string;
-  icon?: React.ReactNode; // Optional icon
+  icon?: React.ReactNode;
   style?: string;
+  onChange?: (value: string) => void;
 }
 export interface FacetFilterContentProps {
   langList: string[];

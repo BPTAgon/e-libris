@@ -1,4 +1,4 @@
 export const endPoints = {
-  content: "/en/content",
+  content: "/content",
   bookList: "/book-list",
 };

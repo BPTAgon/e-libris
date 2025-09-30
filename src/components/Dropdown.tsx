@@ -9,6 +9,7 @@ const Dropdown = ({
   placeholder = "Select...",
   icon,
   style,
+  onChange,
 }: DropdownProps) => {
   const [open, setOpen] = useState(false);
   const [dropUp, setDropUp] = useState(false);
@@ -59,6 +60,7 @@ const Dropdown = ({
                 <button
                   onClick={() => {
                     setSelected(option.value);
+                    if (onChange) onChange(option.value);
                     setOpen(false);
                   }}
                   className={`flex w-full px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition ${
