@@ -93,7 +93,6 @@ export const SearchForm = ({
           setSelected={setGenre}
           options={genre.list}
           placeholder="Select Genre"
-          style="w-full md:w-30"
         />
       </div>
 

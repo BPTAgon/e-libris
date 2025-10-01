@@ -87,7 +87,6 @@ export interface DropdownProps {
   options: DropdownOption[];
   placeholder?: string;
   icon?: React.ReactNode;
-  style?: string;
   onChange?: (value: string) => void;
 }
 export interface FacetFilterContentProps {
