@@ -13,8 +13,8 @@ export default function SearchPage() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col items-center p-6">
-      <h1 className="text-2xl font-bold text-white mb-6">{heading}</h1>
+    <main className="min-h-screen flex flex-col items-center p-4 md:p-6">
+      <h1 className="text-2xl font-bold dark:text-white mb-6">{heading}</h1>
       <div className="w-full max-w-2xl">
         <SearchForm
           fields={form.fields}

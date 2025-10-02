@@ -11,13 +11,14 @@ import {
   XMarkIcon,
   FunnelIcon,
   ChevronDownIcon,
+  GlobeAltIcon,
 } from "@heroicons/react/24/solid";
 
 import { NavBarProps } from "@/types";
 import { useTheme } from "@/context/ThemeContext";
 import FacetFilterContent from "@/components/FacetFilter";
 import Dropdown from "@/components/Dropdown";
-import { GlobeAltIcon } from "@heroicons/react/24/solid";
+import { useLanguage } from "@/context/LanguageContext";
 
 const NavBar = ({
   items,
@@ -28,9 +29,9 @@ const NavBar = ({
 }: NavBarProps) => {
   const [activeMenu, setActiveMenu] = useState<"nav" | "facet" | null>(null);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const [selectedLang, setSelectedLang] = useState("en");
   const pathname = usePathname();
   const { isDark, toggleTheme } = useTheme();
+  const { language, setLanguage } = useLanguage(); // global language state
 
   // Close all menus on route change
   useEffect(() => {
@@ -71,12 +72,12 @@ const NavBar = ({
         </div>
       </div>
 
-      {/* Right Section */}
+      {/* Right Section (Desktop) */}
       <div className="hidden md:flex items-center gap-4">
         {/* Language Switcher */}
         <Dropdown
-          selected={selectedLang}
-          setSelected={setSelectedLang}
+          selected={language} // global state
+          setSelected={setLanguage} // updates LanguageContext
           options={langList.map((l) => ({
             label: l.label,
             value: l.code,
@@ -106,7 +107,7 @@ const NavBar = ({
         </button>
       </div>
 
-      {/* Right Section (mobile) */}
+      {/* Right Section (Mobile) */}
       <div className="flex md:hidden items-center gap-4">
         {pathname === "/browse" && (
           <button
@@ -193,7 +194,7 @@ const NavBar = ({
                       <span>{settings.profile}</span>
                     </button>
 
-                    {/* Language Switcher */}
+                    {/* Language Switcher (Mobile) */}
                     <div className="flex flex-col gap-1">
                       <label
                         htmlFor="language"
@@ -202,8 +203,8 @@ const NavBar = ({
                         {settings.language}
                       </label>
                       <Dropdown
-                        selected={selectedLang}
-                        setSelected={setSelectedLang}
+                        selected={language} // ✅ global
+                        setSelected={setLanguage} // ✅ updates global
                         options={langList.map((l) => ({
                           label: l.label,
                           value: l.code,
