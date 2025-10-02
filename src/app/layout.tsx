@@ -8,11 +8,13 @@ import { domainUrl } from "@/lib/constants";
 import { endPoints } from "@/services/servicesURLs";
 
 import { Metadata } from "next";
+import { pageList } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "E-libris",
   description: "A modern virtual library",
 };
+import { PagesProvider } from "@/context/PagesContext";
 
 export default async function RootLayout({
   children,
@@ -23,20 +25,31 @@ export default async function RootLayout({
     domainUrl: domainUrl,
     endPoints: endPoints.content,
   });
-  console.log(response);
+
+  console.log("fetchContent", response);
+
+  const navItems = response.layoutContent.navContent.items.map(
+    (label: string, index: number) => ({
+      label,
+      href: pageList[index],
+    }),
+  );
 
   return (
     <html lang="en">
       <ThemeProvider>
         <body
-          className="bg-white text-black dark:bg-gray-900 dark:text-white transition-colors duration-300"
+          className="dark:bg-gray-800 bg-[#F7F9FD] text-black dark:text-white transition-colors duration-300"
           suppressHydrationWarning
         >
           <NavBar
-            items={response.navContent.items}
-            brand={response.navContent.brand}
+            items={navItems}
+            brand={response.layoutContent.navContent.brand}
+            langList={response.layoutContent.navContent.languageSwitcher}
+            facetContent={response.pages.browse.FacetFilter}
+            settings={response.layoutContent.navContent.settings}
           />
-          {children}
+          <PagesProvider value={response.pages}>{children}</PagesProvider>
         </body>
       </ThemeProvider>
     </html>

@@ -1,51 +1,52 @@
+"use client";
 import CheckBox from "@/components/CheckBox";
+import Dropdown from "./Dropdown"; // Use the generic dropdown
+import { GlobeAltIcon } from "@heroicons/react/24/solid";
+import { useState } from "react";
+import { FacetFilterContentProps } from "@/types";
+import DateInput from "./DateInput";
 
-const FacetFilterContent = () => {
+const FacetFilterContent = ({
+  langList,
+  filters,
+  content,
+}: FacetFilterContentProps) => {
+  const [selectedLang, setSelectedLang] = useState<string>("all");
+
   return (
     <div>
       <h2 className="font-semibold mb-4">Filters</h2>
 
-      {/* Content Type */}
-      <div className="mb-6">
-        <h3 className="text-sm font-medium mb-2">Content Type</h3>
-        <div className="space-y-1 text-sm">
-          <CheckBox label="Book" />
-          <CheckBox label="eBook" />
-          <CheckBox label="Audiobook" />
-        </div>
-      </div>
+      {filters.map((filter, index) => (
+        <div key={index} className="mb-6">
+          <h3 className="text-sm font-medium mb-2">{filter.title}</h3>
 
-      {/* Subject Area */}
-      <div className="mb-6">
-        <h3 className="text-sm font-medium mb-2">Subject Area</h3>
-        <div className="space-y-1 text-sm">
-          <CheckBox label="Natural" />
-          <CheckBox label="Social" />
-        </div>
-      </div>
+          {filter.type === "checkbox" && (
+            <div className="space-y-1 text-sm">
+              {filter.options.map((option, idx) => (
+                <CheckBox key={idx} label={option} />
+              ))}
+            </div>
+          )}
 
-      {/* Date Published */}
-      <div className="mb-6">
-        <h3 className="text-sm font-medium mb-2">Date Published</h3>
-        <div className="flex space-x-2">
-          <input
-            type="date"
-            className="dark:accent-gray-100 dark:bg-gray-800 bg-gray-200 rounded px-2 py-1 text-sm"
-          />
-          <input
-            type="date"
-            className="dark:accent-gray-100 dark:bg-gray-800 bg-gray-200 rounded px-2 py-1 text-sm"
-          />
-        </div>
-      </div>
+          {filter.type === "date" && (
+            <div className="flex space-x-2">
+              <DateInput />
+              <DateInput />
+            </div>
+          )}
 
-      {/* Language */}
-      <div>
-        <h3 className="text-sm font-medium mb-2">Language</h3>
-        <select className="w-full dark:bg-gray-800 bg-gray-200 rounded px-2 py-1 text-sm">
-          <option>Search language</option>
-        </select>
-      </div>
+          {filter.type === "language" && (
+            <Dropdown
+              selected={selectedLang}
+              setSelected={setSelectedLang}
+              options={langList.map((lang) => ({ label: lang, value: lang }))}
+              placeholder={content.dropdown.placeholder}
+              icon={<GlobeAltIcon className="w-5 h-5" />}
+            />
+          )}
+        </div>
+      ))}
     </div>
   );
 };

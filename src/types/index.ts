@@ -16,9 +16,21 @@ export interface NavItemProps {
   classlabel?: string;
 }
 
+export interface LangList {
+  code: string;
+  label: string;
+}
 export interface NavBarProps {
   items: NavItemProps[];
   brand: string;
+  langList: LangList[];
+  facetContent: any;
+  settings: {
+    label: string;
+    profile: string;
+    theme: string;
+    language: string;
+  };
 }
 
 export interface excuteQueryProps {
@@ -57,4 +69,39 @@ export type Book = {
 
 export type BookProps = {
   book: Book;
+};
+
+export type FacetFilter =
+  | { title: string; type: "checkbox"; options: string[] }
+  | { title: string; type: "date" }
+  | { title: string; type: "language" };
+
+export interface DropdownOption {
+  label: string;
+  value: string;
+}
+
+export interface DropdownProps {
+  selected: string;
+  setSelected: React.Dispatch<React.SetStateAction<string>>;
+  options: DropdownOption[];
+  placeholder?: string;
+  icon?: React.ReactNode; // Optional icon
+  style?: string;
+}
+export interface FacetFilterContentProps {
+  langList: string[];
+  filters: FacetFilter[];
+  content: { dropdown: { placeholder: string } };
+}
+export type TextInputProps = {
+  name: string;
+  placeholder: string;
+  value: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+};
+export type FieldConfig = {
+  name: string;
+  placeholder: string;
+  type?: string;
 };

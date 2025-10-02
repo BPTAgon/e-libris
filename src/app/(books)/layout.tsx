@@ -1,7 +1,7 @@
 import { fetchContent } from "@/services/servicesHandlers";
 import { domainUrl } from "@/lib/constants";
 import { endPoints } from "@/services/servicesURLs";
-import { DataProvider } from "@/lib/providers/DataContext";
+import { DataProvider } from "@/context/DataContext";
 
 export default async function BrowseLayout({
   children,

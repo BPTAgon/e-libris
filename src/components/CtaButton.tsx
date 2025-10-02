@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { pageList } from "@/lib/constants";
 
 export default function CtaButton({ label }: { label: string }) {
   return (
     <Link
-      href="/browse"
+      href={pageList[1]}
       className="
             px-4 py-2 text-sm rounded-lg font-semibold
             bg-gray-800 text-white

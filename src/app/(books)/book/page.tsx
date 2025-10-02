@@ -2,7 +2,7 @@
 import BookInfo from "@/components/BookInfo";
 import BookDescription from "@/components/BookDescription";
 import { useSearchParams } from "next/navigation";
-import { useBooks } from "@/lib/providers/DataContext";
+import { useBooks } from "@/context/DataContext";
 
 export default function BookPage() {
   const books = useBooks();
