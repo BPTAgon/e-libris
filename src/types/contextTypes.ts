@@ -47,4 +47,10 @@ export type PagesData = {
     heading: string;
     catalogItems: CatalogItem[];
   };
+  notFound: {
+    code: string;
+    title: string;
+    description: string;
+    homeButton: string;
+  };
 };

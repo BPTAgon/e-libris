@@ -8,7 +8,7 @@ export default function Page() {
     home: { heading, subHeading, ctaButton, searchBar },
   } = usePages();
   return (
-    <main className="dark:bg-gray-800 bg-[#F7F9FD] min-h-screen w-full lg:bg-[url('/reading-illustration-light-lg.png')] dark:lg:bg-[url('/reading-illustration-dark-lg.png')] bg-contain bg-no-repeat bg-center text-white flex items-center justify-start px-6">
+    <main className="dark:bg-gray-800 bg-[#F7F9FD] min-h-screen w-full md:bg-[url('/reading-illustration-light-lg.png')] dark:md:bg-[url('/reading-illustration-dark-lg.png')] bg-contain bg-no-repeat bg-center text-white flex items-center justify-start px-6">
       <div className="space-y-6 md:max-w-[50vw]">
         <h1 className="text-gray-800 dark:text-white text-5xl md:text-5xl font-bold leading-tight">
           {heading}

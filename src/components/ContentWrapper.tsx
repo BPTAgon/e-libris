@@ -18,6 +18,7 @@ export default function ContentWrapper({
   const { language } = useLanguage();
 
   useEffect(() => {
+    setResponse(null);
     async function loadContent() {
       const res = await fetchContent({
         domainUrl: domainUrl,
