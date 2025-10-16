@@ -15,7 +15,7 @@ const FacetFilterContent = ({
 
   return (
     <div>
-      <h2 className="font-semibold mb-4">Filters</h2>
+      <h2 className="font-semibold mb-4">{content.facetContent.header}</h2>
 
       {filters.map((filter, index) => (
         <div key={index} className="mb-6">

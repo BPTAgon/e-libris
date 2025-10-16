@@ -5,6 +5,7 @@ import DateInput from "@/components/DateInput";
 import Dropdown from "./Dropdown";
 import { DropdownOption } from "@/types";
 import { FieldConfig } from "@/types";
+import Button from "./Button";
 
 type SearchFormProps = {
   fields: FieldConfig[];
@@ -97,18 +98,8 @@ export const SearchForm = ({
       </div>
 
       <div className="flex flex-col md:flex-row gap-4 justify-between">
-        <button
-          type="button"
-          className="p-4 py-2 rounded-md bg-gray-500 text-white hover:bg-gray-600"
-        >
-          {resetButton}
-        </button>
-        <button
-          type="submit"
-          className="px-4 py-2 rounded-md bg-blue-600 text-white hover:bg-blue-700"
-        >
-          {searchButton}
-        </button>
+        <Button label={resetButton} variant="tertiary" />
+        <Button label={searchButton} />
       </div>
     </form>
   );

@@ -1,7 +1,8 @@
 "use client";
-import CtaButton from "@/components/CtaButton";
 import SearchBar from "@/components/SearchBar";
 import { usePages } from "@/context/PagesContext";
+import Button from "@/components/Button";
+import { pageList } from "@/lib/constants";
 
 export default function Page() {
   const {
@@ -17,7 +18,7 @@ export default function Page() {
 
         <div className="flex flex-col md:flex-row items-center gap-4 md:gap-2">
           <SearchBar placeholder={searchBar.placeholder} />
-          <CtaButton label={ctaButton} />
+          <Button label={ctaButton} href={pageList[1]} variant="secondary" />
         </div>
       </div>
     </main>

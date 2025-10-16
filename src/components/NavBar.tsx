@@ -99,12 +99,13 @@ const NavBar = ({
         </button>
 
         {/* Profile Icon */}
-        <button
+        <Link
+          href={"/profile"}
           aria-label="User Profile"
           className="p-1 rounded-md hover:bg-gray-200 dark:hover:bg-gray-800 transition"
         >
           <UserCircleIcon className="w-7 h-7" />
-        </button>
+        </Link>
       </div>
 
       {/* Right Section (Mobile) */}
@@ -186,13 +187,14 @@ const NavBar = ({
                     </button>
 
                     {/* Profile */}
-                    <button
+                    <Link
+                      href={"/profile"}
                       aria-label="User Profile"
                       className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-800 transition"
                     >
                       <UserCircleIcon className="w-6 h-6" />
                       <span>{settings.profile}</span>
-                    </button>
+                    </Link>
 
                     {/* Language Switcher (Mobile) */}
                     <div className="flex flex-col gap-1">

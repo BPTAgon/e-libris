@@ -1,7 +1,7 @@
 import { excuteQueryJson } from "./servicesUtil";
 import { excuteQueryProps, fetchContentProps } from "@/types";
 
-export const fetchContent = ({
+export const fetchContent = async ({
   domainUrl,
   requestData,
   endPoints,
@@ -10,8 +10,12 @@ export const fetchContent = ({
     method: "GET",
     url: domainUrl + endPoints,
   };
-  if (requestData) {
-    servicesConfig.requestData = requestData;
+  try {
+    if (requestData) {
+      servicesConfig.requestData = requestData;
+    }
+    return await excuteQueryJson(servicesConfig);
+  } catch (error) {
+    throw error;
   }
-  return excuteQueryJson(servicesConfig);
 };

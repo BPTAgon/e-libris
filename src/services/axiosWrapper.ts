@@ -1,4 +1,5 @@
 import axios from "axios";
+import { notFound } from "next/navigation";
 
 function axiosWrapper() {
   return {
@@ -8,7 +9,11 @@ function axiosWrapper() {
         method: method,
         headers: headers,
         data: requestData,
-      }).then((response: any) => response.data);
+      })
+        .then((response: any) => response.data)
+        .catch((error) => {
+          throw error;
+        });
     },
   };
 }

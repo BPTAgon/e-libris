@@ -6,10 +6,14 @@ export const excuteQueryJson = (servicesConfig: excuteQueryProps) => {
   const { method, url, requestData } = servicesConfig;
 
   // Only include requestData when it's provided
-  return axiosWrapper().call(
-    url,
-    method,
-    getServicesHeader(),
-    requestData !== undefined ? requestData : undefined,
-  );
+  return axiosWrapper()
+    .call(
+      url,
+      method,
+      getServicesHeader(),
+      requestData !== undefined ? requestData : undefined,
+    )
+    .catch((error) => {
+      throw error;
+    });
 };

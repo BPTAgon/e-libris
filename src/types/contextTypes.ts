@@ -26,7 +26,10 @@ export type PagesData = {
     FacetFilter: {
       filters: FacetFilter[];
       langList: string[];
-      content: { dropdown: { placeholder: string } };
+      content: {
+        facetContent: { header: string };
+        dropdown: { placeholder: string };
+      };
     };
   };
   search: {
@@ -52,5 +55,25 @@ export type PagesData = {
     title: string;
     description: string;
     homeButton: string;
+  };
+
+  profile: {
+    statusLabel: string;
+    accountTypeLabel: string;
+    editProfileButton: string;
+    recommendationsTitle: string;
+    seeMoreButton: string;
+    recentlyViewedTitle: string;
+    seeAllItemsButton: string;
+    downloadHistoryTitle: string;
+    fullHistoryButton: string;
+    downloadTable: {
+      title: string;
+      format: string;
+      date: string;
+    };
+    achievementsTitle: string;
+    weeklyGoalLabel: string;
+    booksReadLabel: string;
   };
 };
