@@ -1,73 +1,18 @@
 "use client";
-import { usePages } from "@/context/PagesContext";
-import AuthModal from "@/components/AuthModal";
-import Button from "@/components/Button";
-import SkeletonLoading from "@/components/SkeletonLoading";
-import UserInfo from "@/components/UserInfo";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { getSession, getUserId, clearSession } from "@/lib/session";
+
 import { domainUrl } from "@/lib/constants";
 import { endPoints } from "@/services/servicesURLs";
 import { fetchContent } from "@/services/servicesHandlers";
 
-export interface UserData {
-  id: number;
-  userName: string;
-  status: string;
-  accountType: string;
-  recommendations?: any[];
-  recentlyViewed?: any[];
-  downloadHistory?: any[];
-  achievements?: {
-    weeklyGoal: number;
-    booksRead: number;
-    totalBooks: number;
-  };
-}
+import { usePages } from "@/context/PagesContext";
+import Button from "@/components/Button";
+import UserInfo from "@/components/UserInfo";
 
-export function useAuth() {
-  const [userData, setUserData] = useState<UserData | null>(null);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const [showLoginModal, setShowLoginModal] = useState(false);
-
-  useEffect(() => {
-    const storedUserId = localStorage.getItem("userId");
-
-    if (!storedUserId) {
-      setShowLoginModal(true);
-      setLoading(false);
-      return;
-    }
-    const fetchUserData = async () => {
-      try {
-        const data: UserData = await fetchContent({
-          domainUrl,
-          endPoints: endPoints.users + `/${storedUserId}`,
-        });
-        setUserData(data);
-        setIsAuthenticated(true);
-      } catch (err) {
-        console.error("Error fetching user data:", err);
-        setIsAuthenticated(false);
-        setShowLoginModal(true);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchUserData();
-  }, []);
-
-  const handleLogin = (userId: number) => {
-    localStorage.setItem("userId", userId.toString());
-    setShowLoginModal(false);
-    window.location.reload();
-  };
-
-  return { userData, isAuthenticated, loading, showLoginModal, handleLogin };
-}
-export default function ProfilePage() {
+export default function DashboardPage() {
   const {
     profile: {
       statusLabel,
@@ -85,16 +30,43 @@ export default function ProfilePage() {
       recommendationsTitle,
     },
   } = usePages();
+  const router = useRouter();
+  const [userData, setUserData] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
 
-  const { userData, loading, showLoginModal, handleLogin } = useAuth();
+  useEffect(() => {
+    const session = getSession();
+    const userId = getUserId();
 
-  if (loading) {
-    return <SkeletonLoading />;
-  }
+    if (!session || !userId) {
+      // No session — redirect to login
+      router.replace("/login");
+      return;
+    }
 
-  if (showLoginModal) {
-    return <AuthModal handleLogin={handleLogin} />;
-  }
+    const fetchData = async () => {
+      try {
+        const mockUserData = await fetchContent({
+          domainUrl,
+          endPoints: endPoints.users + `/${userId}`,
+        });
+        // Simulate network delay
+        setUserData(mockUserData);
+      } catch (err) {
+        console.error("Error fetching user:", err);
+        clearSession();
+        router.replace("/login");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, [router]);
+
+  if (loading) return <p className="text-center mt-10">Loading...</p>;
+
+  if (!userData) return null;
 
   return (
     <div className="min-h-screen p-8">
@@ -198,6 +170,15 @@ export default function ProfilePage() {
           </div>
         </section>
       </div>
+      <button
+        onClick={() => {
+          clearSession();
+          router.push("/login");
+        }}
+        className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700"
+      >
+        Logout
+      </button>
     </div>
   );
 }

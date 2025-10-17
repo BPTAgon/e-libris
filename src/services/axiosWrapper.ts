@@ -1,19 +1,24 @@
 import axios from "axios";
-import { notFound } from "next/navigation";
 
 function axiosWrapper() {
   return {
-    call: (url: string, method: string, headers: any, requestData?: any) => {
-      return axios({
-        url: url,
-        method: method,
-        headers: headers,
-        data: requestData,
-      })
-        .then((response: any) => response.data)
-        .catch((error) => {
-          throw error;
+    call: async <T = any>(
+      url: string,
+      method: string,
+      headers: any,
+      requestData?: any,
+    ): Promise<T> => {
+      try {
+        const response = await axios({
+          url,
+          method,
+          headers,
+          data: requestData,
         });
+        return response.data as T;
+      } catch (error) {
+        throw error;
+      }
     },
   };
 }
