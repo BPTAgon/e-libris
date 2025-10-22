@@ -76,4 +76,22 @@ export type PagesData = {
     weeklyGoalLabel: string;
     booksReadLabel: string;
   };
+  components: {
+    bookCard: {
+      previewButton: string;
+    };
+  };
+  loginPage: {
+    title: string;
+    form: {
+      usernameLabel: string;
+      usernamePlaceholder: string;
+      passwordLabel: string;
+      passwordPlaceholder: string;
+      submitButton: string;
+      loadingButton: string;
+      invalidCredentials: string;
+      generalError: string;
+    };
+  };
 };

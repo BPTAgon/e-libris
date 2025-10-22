@@ -113,3 +113,11 @@ export type FieldConfig = {
   placeholder: string;
   type?: string;
 };
+export interface User {
+  id: string;
+  userName: string;
+  password: string;
+  name: string;
+  email: string;
+  session: string;
+}
