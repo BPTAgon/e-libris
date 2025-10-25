@@ -26,7 +26,10 @@ export type PagesData = {
     FacetFilter: {
       filters: FacetFilter[];
       langList: string[];
-      content: { dropdown: { placeholder: string } };
+      content: {
+        facetContent: { header: string };
+        dropdown: { placeholder: string };
+      };
     };
   };
   search: {
@@ -46,5 +49,49 @@ export type PagesData = {
   catalog: {
     heading: string;
     catalogItems: CatalogItem[];
+  };
+  notFound: {
+    code: string;
+    title: string;
+    description: string;
+    homeButton: string;
+  };
+
+  profile: {
+    statusLabel: string;
+    accountTypeLabel: string;
+    editProfileButton: string;
+    recommendationsTitle: string;
+    seeMoreButton: string;
+    recentlyViewedTitle: string;
+    seeAllItemsButton: string;
+    downloadHistoryTitle: string;
+    fullHistoryButton: string;
+    downloadTable: {
+      title: string;
+      format: string;
+      date: string;
+    };
+    achievementsTitle: string;
+    weeklyGoalLabel: string;
+    booksReadLabel: string;
+  };
+  components: {
+    bookCard: {
+      previewButton: string;
+    };
+  };
+  loginPage: {
+    title: string;
+    form: {
+      usernameLabel: string;
+      usernamePlaceholder: string;
+      passwordLabel: string;
+      passwordPlaceholder: string;
+      submitButton: string;
+      loadingButton: string;
+      invalidCredentials: string;
+      generalError: string;
+    };
   };
 };

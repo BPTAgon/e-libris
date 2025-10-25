@@ -8,6 +8,8 @@ import { endPoints } from "@/services/servicesURLs";
 import { PagesProvider } from "@/context/PagesContext";
 import { useLanguage } from "@/context/LanguageContext";
 import SkeletonLoading from "./SkeletonLoading";
+import { notFound } from "next/navigation";
+import NotFound from "./NotFound";
 
 export default function ContentWrapper({
   children,
@@ -18,12 +20,18 @@ export default function ContentWrapper({
   const { language } = useLanguage();
 
   useEffect(() => {
+    setResponse(null);
     async function loadContent() {
-      const res = await fetchContent({
-        domainUrl: domainUrl,
-        endPoints: `${endPoints.content}?lang=${language}`,
-      });
-      setResponse(res);
+      try {
+        const res = await fetchContent({
+          domainUrl: domainUrl,
+          endPoints: `${endPoints.content}?lang=${language}`,
+        });
+        setResponse(res);
+      } catch (error) {
+        console.log("Could not reach domainUrl", error);
+        return <NotFound />;
+      }
     }
     loadContent();
   }, [language]);

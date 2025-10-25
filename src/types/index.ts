@@ -6,10 +6,15 @@ export interface InputFieldProps {
   handler: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
-export interface ButtonProps {
-  type: "button" | "submit" | "reset";
+export type ButtonProps = {
   label: string;
-}
+  variant?: "primary" | "secondary" | "tertiary";
+  href?: string;
+  type?: "button" | "submit" | "reset";
+  className?: string;
+  onClick?: () => void;
+};
+
 export interface NavItemProps {
   label: string;
   href: string;
@@ -92,7 +97,10 @@ export interface DropdownProps {
 export interface FacetFilterContentProps {
   langList: string[];
   filters: FacetFilter[];
-  content: { dropdown: { placeholder: string } };
+  content: {
+    facetContent: { header: string };
+    dropdown: { placeholder: string };
+  };
 }
 export type TextInputProps = {
   name: string;
@@ -105,3 +113,11 @@ export type FieldConfig = {
   placeholder: string;
   type?: string;
 };
+export interface User {
+  id: string;
+  userName: string;
+  password: string;
+  name: string;
+  email: string;
+  session: string;
+}
